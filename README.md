@@ -41,3 +41,7 @@ bun run start    # Serve dist/ via zero-dependency Node.js server.mjs
 - `Space` — Start / Pause Focus Timer
 - `S` — Night Shutdown Ritual
 - `1 – 5` — Switch Tabs (`Today`, `Habits`, `Plan`, `Analytics`, `Review`)
+
+## License
+
+Released under the [MIT License](LICENSE).
