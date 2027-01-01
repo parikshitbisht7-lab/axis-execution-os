@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* =========================================================
+   AXIS 2026 — SPATIAL OBSIDIAN & LIQUID GLASS DESIGN SYSTEM
+   Crafted around tonal depth, titanium contrast, editorial
+   numerals, zero nested box-soup, and whisper-quiet glass.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --bg-ambient:
+    radial-gradient(ellipse 90% 42% at 50% -18%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(ellipse 60% 35% at 85% 10%, var(--accent-wash), transparent 70%);
+
+  --rail-bg: rgba(255, 255, 255, 0.72);
+  --dock-bg: rgba(255, 255, 255, 0.78);
+
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
+  --card-elevated: #ffffff;
+  --card-hover: rgba(10, 10, 14, 0.032);
+  --surface-subtle: rgba(10, 10, 14, 0.038);
+  --surface-well: rgba(10, 10, 14, 0.032);
+  --surface-glass: rgba(255, 255, 255, 0.82);
+
+  --border: rgba(10, 10, 14, 0.068);
+  --border-strong: rgba(10, 10, 14, 0.13);
+  --hairline: rgba(10, 10, 14, 0.06);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --shadow-card: 0 1px 2px rgba(10, 10, 14, 0.03), 0 12px 32px -18px rgba(10, 10, 14, 0.12);
+  --shadow-card-hover: 0 4px 12px rgba(10, 10, 14, 0.05), 0 22px 44px -20px rgba(10, 10, 14, 0.16);
+  --shadow-dock: 0 14px 40px -12px rgba(10, 10, 14, 0.18), 0 0 0 1px rgba(10, 10, 14, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-popover: 0 30px 72px -18px rgba(10, 10, 14, 0.24), 0 0 0 1px rgba(10, 10, 14, 0.07);
+
+  /* High-contrast monochrome primary CTA (Apple / Vercel / Linear 2026) */
+  --cta-bg: #0b0c10;
+  --cta-ink: #ffffff;
+  --cta-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 10px 22px -10px rgba(0, 0, 0, 0.35);
+
+  --text: #0b0c10;
+  --text-secondary: #52545f;
+  --text-muted: #7f8290;
+
+  /* Default Emerald Theme (Light) */
+  --accent: #059669;
+  --accent-2: #0ea5e9;
+  --accent-bright: #10b981;
+  --accent-soft: rgba(5, 150, 105, 0.095);
+  --accent-ring: rgba(5, 150, 105, 0.28);
+  --accent-glow: rgba(16, 185, 129, 0.22);
+  --accent-wash: rgba(16, 185, 129, 0.065);
+  --accent-wash-2: rgba(14, 165, 233, 0.045);
+  --accent-contrast: #ffffff;
+
+  /* Semantic Aliases */
+  --emerald: var(--accent);
+  --emerald-bright: var(--accent-bright);
+  --emerald-soft: var(--accent-soft);
+  --emerald-ring: var(--accent-ring);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.095);
+  --amber-ring: rgba(217, 119, 6, 0.26);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.085);
+  --danger-ring: rgba(225, 29, 72, 0.26);
+  --sky: #0284c7;
+  --sky-soft: rgba(2, 132, 199, 0.09);
+  --sky-ring: rgba(2, 132, 199, 0.26);
+  --freeze: #2563eb;
+  --freeze-soft: rgba(37, 99, 235, 0.09);
+
+  --heat-0: rgba(10, 10, 14, 0.06);
+  --heat-1: color-mix(in srgb, var(--accent) 24%, #e9eaef);
+  --heat-2: color-mix(in srgb, var(--accent) 48%, #e9eaef);
+  --heat-3: color-mix(in srgb, var(--accent) 74%, #e9eaef);
+  --heat-4: var(--accent);
+  --heat-miss: rgba(225, 29, 72, 0.2);
+  --heat-floor: rgba(217, 119, 6, 0.26);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #030305;
+  --bg-ambient:
+    radial-gradient(ellipse 76% 38% at 50% -16%, rgba(255, 255, 255, 0.055), transparent 72%),
+    radial-gradient(ellipse 58% 36% at 50% -12%, var(--accent-wash), transparent 70%);
+
+  --rail-bg: rgba(14, 14, 18, 0.68);
+  --dock-bg: rgba(18, 18, 22, 0.72);
+
+  /* Tonal obsidian glass — borderless feel, pure elevation contrast */
+  --card: linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(255, 255, 255, 0.022) 100%);
+  --card-solid: #0f1014;
+  --card-elevated: rgba(255, 255, 255, 0.085);
+  --card-hover: rgba(255, 255, 255, 0.045);
+  --surface-subtle: rgba(255, 255, 255, 0.042);
+  --surface-well: rgba(0, 0, 0, 0.32);
+  --surface-glass: rgba(14, 14, 19, 0.76);
+
+  --border: rgba(255, 255, 255, 0.068);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --hairline: rgba(255, 255, 255, 0.055);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 20px 44px -26px rgba(0, 0, 0, 0.96);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.52), 0 26px 52px -24px rgba(0, 0, 0, 0.98);
+  --shadow-dock: 0 18px 48px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-popover: 0 36px 96px -20px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+
+  /* Titanium White Primary CTA — Apple / Linear / Vercel signature */
+  --cta-bg: #f5f5f7;
+  --cta-ink: #070709;
+  --cta-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(255, 255, 255, 0.22);
+
+  --text: #f5f5f7;
+  --text-secondary: #989aa5;
+  --text-muted: #656773;
+
+  /* Default Emerald (refined, calm, never neon-plastic) */
+  --accent: #34d399;
+  --accent-2: #2dd4bf;
+  --accent-bright: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.11);
+  --accent-ring: rgba(52, 211, 153, 0.3);
+  --accent-glow: rgba(52, 211, 153, 0.34);
+  --accent-wash: rgba(52, 211, 153, 0.068);
+  --accent-wash-2: rgba(45, 212, 191, 0.04);
+  --accent-contrast: #03150e;
+
+  --amber: #f5b942;
+  --amber-soft: rgba(245, 185, 66, 0.11);
+  --amber-ring: rgba(245, 185, 66, 0.28);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.105);
+  --danger-ring: rgba(251, 113, 133, 0.28);
+  --sky: #5cc8ff;
+  --sky-soft: rgba(92, 200, 255, 0.105);
+  --sky-ring: rgba(92, 200, 255, 0.28);
+  --freeze: #7bb2ff;
+  --freeze-soft: rgba(123, 178, 255, 0.11);
+
+  --heat-0: rgba(255, 255, 255, 0.052);
+  --heat-1: color-mix(in srgb, var(--accent) 26%, #111216);
+  --heat-2: color-mix(in srgb, var(--accent) 50%, #111216);
+  --heat-3: color-mix(in srgb, var(--accent) 76%, #111216);
+  --heat-4: var(--accent);
+  --heat-miss: rgba(251, 113, 133, 0.22);
+  --heat-floor: rgba(245, 185, 66, 0.32);
+}
+
+/* ---- VOLT THEME ---- */
+html[data-accent="volt"] {
+  --accent: #65a30d;
+  --accent-2: #0ea5e9;
+  --accent-bright: #84cc16;
+  --accent-soft: rgba(101, 163, 13, 0.1);
+  --accent-ring: rgba(101, 163, 13, 0.28);
+  --accent-glow: rgba(132, 204, 22, 0.22);
+  --accent-wash: rgba(132, 204, 22, 0.06);
+}
+html.dark[data-accent="volt"] {
+  --bg: #040503;
+  --accent: #bef264;
+  --accent-2: #5cc8ff;
+  --accent-bright: #d9f99d;
+  --accent-soft: rgba(190, 242, 100, 0.11);
+  --accent-ring: rgba(190, 242, 100, 0.3);
+  --accent-glow: rgba(190, 242, 100, 0.3);
+  --accent-wash: rgba(190, 242, 100, 0.058);
+  --accent-contrast: #0c1202;
+}
+
+/* ---- EMBER THEME ---- */
+html[data-accent="ember"] {
+  --accent: #ea580c;
+  --accent-2: #d97706;
+  --accent-bright: #f97316;
+  --accent-soft: rgba(234, 88, 12, 0.095);
+  --accent-ring: rgba(234, 88, 12, 0.28);
+  --accent-glow: rgba(249, 115, 22, 0.2);
+  --accent-wash: rgba(249, 115, 22, 0.06);
+}
+html.dark[data-accent="ember"] {
+  --bg: #060404;
+  --accent: #fb923c;
+  --accent-2: #fbbf24;
+  --accent-bright: #fdba74;
+  --accent-soft: rgba(251, 146, 60, 0.115);
+  --accent-ring: rgba(251, 146, 60, 0.3);
+  --accent-glow: rgba(251, 146, 60, 0.32);
+  --accent-wash: rgba(251, 146, 60, 0.068);
+  --accent-contrast: #190a02;
+}
+
+/* ---- GLACIER CYAN THEME ---- */
+html[data-accent="cyan"] {
+  --accent: #0891b2;
+  --accent-2: #3b82f6;
+  --accent-bright: #06b6d4;
+  --accent-soft: rgba(8, 145, 178, 0.095);
+  --accent-ring: rgba(8, 145, 178, 0.28);
+  --accent-glow: rgba(6, 182, 212, 0.22);
+  --accent-wash: rgba(6, 182, 212, 0.06);
+}
+html.dark[data-accent="cyan"] {
+  --bg: #030508;
+  --accent: #5cc8ff;
+  --accent-2: #818cf8;
+  --accent-bright: #a5f3fc;
+  --accent-soft: rgba(92, 200, 255, 0.11);
+  --accent-ring: rgba(92, 200, 255, 0.3);
+  --accent-glow: rgba(92, 200, 255, 0.32);
+  --accent-wash: rgba(92, 200, 255, 0.065);
+  --accent-contrast: #02121b;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--hairline);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv02", "cv03", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+}
+
+/* Whisper-quiet tactile film grain — zero assets, zero cost */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+html:not(.dark) body::after {
+  opacity: 0.015;
+}
+
+/* Editorial Typography */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.display-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===================================================
+   2026 SURFACES — LIQUID GLASS & TONAL BENTO
+   =================================================== */
+.os-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--specular), var(--shadow-card);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 220ms ease;
+}
+
+.os-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--specular), var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.glass-rail {
+  background: var(--rail-bg);
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: var(--specular), var(--shadow-card);
+}
+
+.glass-dock {
+  background: var(--dock-bg);
+  backdrop-filter: blur(36px) saturate(195%);
+  -webkit-backdrop-filter: blur(36px) saturate(195%);
+  box-shadow: var(--shadow-dock);
+}
+
+.bento-well {
+  background: var(--surface-well);
+  border-radius: 16px;
+}
+
+.os-modal {
+  background: var(--surface-glass);
+  backdrop-filter: blur(42px) saturate(180%);
+  -webkit-backdrop-filter: blur(42px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-popover);
+}
+
+.os-input {
+  background-color: var(--surface-subtle);
+  border: 1px solid transparent;
+  color: var(--text);
+  border-radius: 12px;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.os-input::placeholder {
+  color: var(--text-muted);
+}
+.os-input:hover {
+  background-color: var(--card-hover);
+  border-color: var(--border);
+}
+.os-input:focus {
+  outline: none;
+  border-color: var(--border-strong);
+  background-color: var(--card-solid);
+  box-shadow: 0 0 0 3px var(--surface-subtle);
+}
+
+/* Segmented Control (iOS 26 / Linear 2026) */
+.seg-track {
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.seg-pill {
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.seg-pill:hover {
+  color: var(--text-secondary);
+}
+.seg-pill-active {
+  background: var(--card-elevated);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+html:not(.dark) .seg-pill-active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Primary CTA: Crisp Monochrome Titanium Pill */
+.os-btn-primary {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  border-radius: 999px;
+  box-shadow: var(--cta-shadow);
+  transition: opacity 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+.os-btn-primary:hover {
+  filter: brightness(0.94);
+  transform: translateY(-0.5px);
+}
+html:not(.dark) .os-btn-primary:hover {
+  filter: brightness(1.16);
+}
+.os-btn-primary:active {
+  transform: scale(0.965);
+}
+.os-btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary CTA: Soft Tonal Pill */
+.os-btn-secondary {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 999px;
+  box-shadow: var(--specular);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.os-btn-secondary:hover {
+  background-color: var(--card-elevated);
+  border-color: var(--border-strong);
+}
+.os-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Whisper-quiet section label */
+.os-eyebrow {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.os-list > * + * {
+  border-top: 1px solid var(--hairline);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes os-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: os-fade-up 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes os-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.955) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: os-scale-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes os-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+.animate-check-pop {
+  animation: os-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-modal-in,
+  .animate-check-pop {
+    animation: none;
+  }
+}
+
+/* Refined Signal Priority Pill (calm, never screaming) */
+.nmt-badge {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-ring);
+  color: var(--danger);
+}
+html:not(.dark) .nmt-badge {
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid rgba(225, 29, 72, 0.24);
+  color: #be123c;
+}
